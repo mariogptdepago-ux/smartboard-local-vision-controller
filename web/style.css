@@ -1,0 +1,101 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #111832;
+  --panel-2: #151f3f;
+  --text: #e8efff;
+  --muted: #9caad0;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #58d6ff;
+  --ok: #3ee37f;
+  --warn: #ffd166;
+  --danger: #ff5c7a;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(88, 214, 255, 0.16), transparent 34rem),
+    radial-gradient(circle at bottom right, rgba(138, 92, 246, 0.20), transparent 32rem),
+    var(--bg);
+  color: var(--text);
+}
+
+.shell { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 28px 0; }
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: center;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: rgba(17, 24, 50, 0.78);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+}
+.eyebrow { color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.78rem; margin: 0 0 8px; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1; }
+.subtitle { margin: 12px 0 0; color: var(--muted); max-width: 760px; }
+.status-pill { border: 1px solid var(--line); border-radius: 999px; padding: 10px 14px; color: var(--muted); white-space: nowrap; }
+.status-pill.ok { color: var(--ok); border-color: rgba(62, 227, 127, 0.45); }
+.status-pill.warn { color: var(--warn); border-color: rgba(255, 209, 102, 0.45); }
+.status-pill.danger { color: var(--danger); border-color: rgba(255, 92, 122, 0.45); }
+
+.grid { display: grid; grid-template-columns: 1.4fr 0.85fr; gap: 18px; margin-top: 18px; }
+.card {
+  border: 1px solid var(--line);
+  background: rgba(17, 24, 50, 0.82);
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+}
+.card h2 { margin: 0 0 14px; font-size: 1.1rem; }
+.video-card { grid-row: span 3; }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.card-head span { color: var(--accent); }
+#video { width: 100%; border-radius: 18px; background: #030712; border: 1px solid var(--line); display: block; }
+.hint { color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
+.status-list { display: grid; gap: 10px; margin: 0; }
+.status-list div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+dt { color: var(--muted); }
+dd { margin: 0; text-align: right; }
+.button-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+button, select, input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  border-radius: 14px;
+  padding: 12px 14px;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+button:hover { transform: translateY(-1px); border-color: rgba(88, 214, 255, 0.6); }
+button.primary { background: linear-gradient(135deg, #266bff, #42c7ff); color: white; border: none; }
+button.danger { width: 100%; background: rgba(255, 92, 122, 0.12); color: #ff9aad; border-color: rgba(255, 92, 122, 0.4); }
+label { color: var(--muted); display: grid; gap: 8px; margin-bottom: 12px; }
+select {
+  width: 100%;
+  background: #0b1020;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.slider-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; margin: 14px 0; }
+.slider-row label { margin: 0; }
+.slider-row input { grid-column: 1 / 2; width: 100%; }
+.slider-row output { color: var(--accent); min-width: 48px; text-align: right; }
+.switch-row { color: var(--muted); margin-top: 10px; }
+.switch-row label { display: flex; align-items: center; gap: 8px; }
+
+@media (max-width: 900px) {
+  .hero { flex-direction: column; align-items: flex-start; }
+  .grid { grid-template-columns: 1fr; }
+  .video-card { grid-row: auto; }
+}

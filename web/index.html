@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmartBoard Local Vision Controller</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Sistema local gratuito</p>
+        <h1>SmartBoard Local Vision Controller</h1>
+        <p class="subtitle">Control del mouse con cámara, calibración por homografía y marcador LED/rojo.</p>
+      </div>
+      <div class="status-pill" id="system-pill">Inicializando...</div>
+    </header>
+
+    <section class="grid">
+      <article class="card video-card">
+        <div class="card-head">
+          <h2>Vista procesada</h2>
+          <span id="fps">FPS: --</span>
+        </div>
+        <img id="video" src="/api/video_feed" alt="Vista de cámara procesada" />
+        <p class="hint">Para calibrar, usa la ventana OpenCV y haz clic en las cuatro esquinas: superior izquierda, superior derecha, inferior derecha, inferior izquierda.</p>
+      </article>
+
+      <article class="card">
+        <h2>Estado</h2>
+        <dl class="status-list">
+          <div><dt>Cámara</dt><dd id="camera">--</dd></div>
+          <div><dt>Calibración</dt><dd id="calibration">--</dd></div>
+          <div><dt>Marcador</dt><dd id="marker">--</dd></div>
+          <div><dt>Confianza</dt><dd id="confidence">--</dd></div>
+          <div><dt>Mouse</dt><dd id="mouse">--</dd></div>
+          <div><dt>Estado</dt><dd id="interaction">--</dd></div>
+          <div><dt>Coordenada</dt><dd id="screen-point">--</dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <h2>Control</h2>
+        <div class="button-row">
+          <button id="btn-calibrate">Calibrar tablero</button>
+          <button id="btn-reset">Reset calibración</button>
+        </div>
+        <div class="button-row">
+          <button id="btn-enable" class="primary">Activar mouse</button>
+          <button id="btn-disable">Desactivar mouse</button>
+        </div>
+        <button id="btn-stop" class="danger">Emergencia / detener sistema</button>
+      </article>
+
+      <article class="card">
+        <h2>Configuración rápida</h2>
+        <label>
+          Modo de marcador
+          <select id="marker-mode">
+            <option value="led">LED</option>
+            <option value="red_glove">Guante / marcador rojo</option>
+          </select>
+        </label>
+
+        <div class="slider-row">
+          <label for="brightness">Umbral brillo LED</label>
+          <input id="brightness" type="range" min="120" max="255" step="1" />
+          <output id="brightness-out">--</output>
+        </div>
+
+        <div class="slider-row">
+          <label for="click-brightness">Umbral brillo clic</label>
+          <input id="click-brightness" type="range" min="150" max="255" step="1" />
+          <output id="click-brightness-out">--</output>
+        </div>
+
+        <div class="slider-row">
+          <label for="confidence-range">Confianza mínima</label>
+          <input id="confidence-range" type="range" min="0.1" max="1" step="0.01" />
+          <output id="confidence-out">--</output>
+        </div>
+
+        <div class="slider-row">
+          <label for="smooth">Suavizado</label>
+          <input id="smooth" type="range" min="0.01" max="1" step="0.01" />
+          <output id="smooth-out">--</output>
+        </div>
+
+        <div class="switch-row">
+          <label><input id="dwell" type="checkbox" /> Activar dwell click</label>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
